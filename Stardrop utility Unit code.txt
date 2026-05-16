@@ -1,0 +1,45 @@
+#include "HID-Project.h" //please download this software it is required for functionality it is available from the Arduino library 
+
+bool macroActive = false;
+
+void setup() {
+  BootKeyboard.begin();
+  Mouse.begin(); 
+  pinMode(LED_BUILTIN, OUTPUT); 
+}
+
+void loop() {
+  // Check if Caps Lock light is ON
+  if (BootKeyboard.getLeds() & LED_CAPS_LOCK) {
+    macroActive = true;
+    digitalWrite(LED_BUILTIN, HIGH); 
+  } else {
+    macroActive = false;
+    digitalWrite(LED_BUILTIN, LOW);
+  }
+
+  if (macroActive) {
+  
+    Mouse.press(MOUSE_LEFT);
+    delay(20);
+    Mouse.release(MOUSE_LEFT);
+    
+    
+    delay(125); 
+    
+    
+    BootKeyboard.press(KEY_RIGHT_SHIFT);
+    BootKeyboard.press(KEY_DELETE);
+    BootKeyboard.press(KEY_R);
+    
+    delay(20); 
+    
+    
+    BootKeyboard.release(KEY_RIGHT_SHIFT);
+    BootKeyboard.release(KEY_DELETE);
+    BootKeyboard.release(KEY_R);
+    
+    
+    delay(1); 
+  }
+}
